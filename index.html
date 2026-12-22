@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2025">
+  <meta name="description" content="Portal penjadwalan, booking kelas, pembayaran, reschedule, dan absensi Robofun.">
+  <title>Robofun Class Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <section class="auth-screen" id="authScreen" aria-label="Masuk ke Robofun">
+    <aside class="auth-brand-panel">
+      <a class="wordmark wordmark-large" href="#" aria-label="Robofun home">ROBOFUN<span>.</span></a>
+      <div class="brand-copy">
+        <p class="eyebrow eyebrow-light">ROBOTICS FOR THE NEXT GENERATION</p>
+        <h1>Belajar merakit.<br><span>Berani bergerak.</span></h1>
+        <p class="brand-intro">Ruang belajar robotika yang membuat ide kecil tumbuh jadi karya nyata.</p>
+      </div>
+      <div class="auth-facts" aria-label="Informasi operasional">
+        <div><span class="fact-index">01</span><strong>Senin–Sabtu</strong><small>Jadwal fleksibel setiap pekan</small></div>
+        <div><span class="fact-index">02</span><strong>5 sesi kelas</strong><small>Mulai pukul 10.30 sampai 18.00</small></div>
+        <div><span class="fact-index">03</span><strong>Maks. 3 murid / teacher</strong><small>Lebih fokus di setiap sesi</small></div>
+      </div>
+      <div class="brand-foot"><span class="status-pulse"></span> Learning by making, every week.</div>
+    </aside>
+    <main class="auth-content">
+      <div class="auth-form-wrap">
+        <div class="auth-mobile-mark wordmark">ROBOFUN<span>.</span></div>
+        <p class="eyebrow">PORTAL KELAS</p>
+        <h2 id="authHeading">Selamat datang kembali</h2>
+        <p class="auth-subtitle" id="authSubtitle">Masuk untuk mengelola perjalanan belajar Robofun.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Jenis akses">
+          <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Masuk</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">Daftar orang tua</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <label for="loginEmail">Alamat email</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" placeholder="nama@email.com" required>
+          <label for="loginPassword">Kata sandi</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+          <button class="button button-primary button-wide" type="submit">Masuk ke portal <span aria-hidden="true">↗</span></button>
+        </form>
+        <form id="registerForm" class="auth-form is-hidden">
+          <label for="registerParent">Nama orang tua</label>
+          <input id="registerParent" name="parentName" autocomplete="name" placeholder="Nama lengkap" required>
+          <label for="registerChild">Nama calon siswa</label>
+          <input id="registerChild" name="childName" placeholder="Nama anak" required>
+          <label for="registerEmail">Alamat email</label>
+          <input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required>
+          <label for="registerLevel">Level awal</label>
+          <select id="registerLevel" name="level"><option>Pra Robotic</option><option>Beginner/Advance</option></select>
+          <button class="button button-primary button-wide" type="submit">Buat akun orang tua <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="demo-area">
+          <div class="demo-heading"><span>JELAJAHI DEMO</span><span class="demo-rule"></span></div>
+          <div class="demo-buttons">
+            <button type="button" class="demo-button" data-demo-role="admin"><span class="demo-icon">A</span><span><strong>Admin</strong><small>Operasional</small></span><span class="demo-arrow">↗</span></button>
+            <button type="button" class="demo-button" data-demo-role="parent"><span class="demo-icon">O</span><span><strong>Orang tua</strong><small>Akun Maya</small></span><span class="demo-arrow">↗</span></button>
+            <button type="button" class="demo-button" data-demo-role="teacher"><span class="demo-icon">T</span><span><strong>Teacher</strong><small>Dimas · Pra Robotic</small></span><span class="demo-arrow">↗</span></button>
+          </div>
+        </div>
+        <p class="auth-legal">Dengan melanjutkan, Anda menyetujui ketentuan layanan Robofun.</p>
+      </div>
+    </main>
+  </section>
+
+  <div class="app-shell is-hidden" id="appShell">
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="wordmark" href="#" aria-label="Robofun">ROBOFUN<span>.</span></a>
+        <span class="sidebar-caption">CLASS MANAGEMENT</span>
+      </div>
+      <div class="workspace-switcher"><span class="workspace-mark">R</span><span><strong>Robofun Academy</strong><small>Workspace utama</small></span><span class="switcher-dots">•••</span></div>
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Navigasi utama"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-mark">✳</span><span><strong>Belajar sambil berkarya</strong><small>Setiap ide punya ruang.</small></span></div>
+        <button class="reset-button" type="button" id="resetDataButton"><span aria-hidden="true">↻</span> Reset Data Demo</button>
+        <button class="sidebar-profile" type="button" id="profileButton"><span class="avatar" id="profileAvatar">N</span><span class="profile-copy"><strong id="profileName">Nadia Putri</strong><small id="profileRole">Admin Robofun</small></span><span class="profile-more">•••</span></button>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-leading"><button class="icon-button menu-button" id="menuButton" type="button" aria-label="Buka navigasi"><span></span><span></span></button><div class="breadcrumb"><span>Robofun</span><span class="crumb-separator">/</span><strong id="pageTitle">Overview</strong></div></div>
+        <div class="topbar-trailing"><span class="topbar-date" id="topbarDate"></span><span class="role-pill" id="rolePill">ADMIN</span><button class="icon-button notification-button" type="button" id="notificationButton" aria-label="Lihat notifikasi"><span class="bell-icon">♧</span><i></i></button><span class="avatar topbar-avatar" id="topbarAvatar">N</span></div>
+      </header>
+      <main class="page-container" id="pageContainer" tabindex="-1"></main>
+    </div>
+  </div>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Panel detail" aria-hidden="true"></aside>
+  <div class="modal-layer" id="modalLayer" aria-hidden="true"></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
