@@ -1,0 +1,32 @@
+# Python & virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+
+# Konfigurasi rahasia
+.env
+backend/.env
+!.env.example
+!backend/.env.example
+
+# Database lokal (SQLite & file sementara)
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# File upload user
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
