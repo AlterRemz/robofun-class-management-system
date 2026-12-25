@@ -695,6 +695,41 @@ Kuota maks   : [ 3 ]
 
           [ SIMPAN ]   [ BATAL ]
 ```
+**IN-07 Data siswa dan teacher (Admin)**
+
+```
+=== TAMBAH DATA SISWA ===
+Nama siswa     : [_______________________]
+Level          : [ Pilih level         v ]   (Pra Robotic / Beginner-Advance)
+Kontak         : [_______________________]
+Akun orang tua : [ Pilih akun          v ]
+
+          [ SIMPAN ]   [ BATAL ]
+
+=== TAMBAH DATA TEACHER ===
+Nama teacher   : [_______________________]
+Level diajar   : [ Pilih level         v ]   (Pra Robotic / Beginner-Advance)
+Kontak         : [_______________________]
+Akun teacher   : [ Pilih akun          v ]
+
+          [ SIMPAN ]   [ BATAL ]
+```
+
+**IN-08 Verifikasi pembayaran (Admin)**
+
+```
+=== VERIFIKASI PEMBAYARAN ===
+Pembayaran     : [ Pilih pembayaran    v ]
+Siswa          : Siswa 1
+Jenis kelas    : Reguler
+Jumlah         : Rp ________
+Bukti transfer : [ LIHAT BUKTI ]
+Status         : ( ) Valid    ( ) Tidak valid
+Catatan        : [_______________________]
+                 * wajib diisi jika tidak valid
+
+          [ SIMPAN ]   [ BATAL ]
+```
 
 **IN-09 Input kehadiran (Teacher)**
 
@@ -764,6 +799,30 @@ Berlaku hingga    : dd / mm / yyyy
 Riwayat kehadiran
 Pertemuan 1  : Hadir
 Pertemuan 2  : Izin (reschedule disetujui)
+```
+
+**OUT-04 Status reschedule**
+
+```
+=== STATUS RESCHEDULE ===
+Siswa        : Nama Siswa
+Jadwal lama  : Senin, 4 Januari 2027, 10.30-11.30
+Jadwal baru  : Rabu, 6 Januari 2027, 14.00-15.00
+Keputusan    : Disetujui
+Catatan      : -
+```
+
+**OUT-05 Daftar pendaftaran dan bukti transfer masuk (Admin)**
+
+```
+=== PENDAFTARAN & BUKTI TRANSFER MASUK ===
+Siswa     Jenis Kelas  Jumlah   Bukti      Status
+Siswa 1   Reguler      Rp xxx   [ LIHAT ]  Menunggu
+Siswa 2   Reguler      Rp xxx   [ LIHAT ]  Valid
+Siswa 3   Reguler      Rp xxx   [ LIHAT ]  Tidak valid
+...
+
+          [ VERIFIKASI PEMBAYARAN ]
 ```
 
 **OUT-06 Jadwal mengajar dan daftar murid**
