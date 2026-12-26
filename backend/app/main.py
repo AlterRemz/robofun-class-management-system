@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 import app.models
 from app.core.config import settings
 from app.core.database import Base, engine, get_db
+from app.routers import auth
 
 @asynccontextmanager
 async def lifespan(app: FastAPI): 
@@ -27,6 +28,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(auth.router)
 
 @app.get("/", tags=["System"])
 def root():
